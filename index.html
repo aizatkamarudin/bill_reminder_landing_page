@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bill Reminder</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0E0E0E',
+            surface: '#151515',
+            border: 'rgba(255,255,255,0.08)',
+            text: '#F5F5F5',
+            muted: '#A0A0A0',
+          },
+          letterSpacing: {
+            tightish: '-0.02em',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-bg text-text font-sans">
+
+<!-- FULL SCREEN WRAPPER -->
+<div class="min-h-screen max-h-screen overflow-hidden flex">
+
+  <!-- CONTENT COLUMN -->
+  <div class="w-full max-w-7xl mx-auto px-8 py-16 flex flex-col justify-between">
+
+    <!-- HEADER -->
+    <header class="flex items-center">
+      <div class="text-sm tracking-wide text-muted">
+        <a href="https://aizatkamarudin.com">Aizatkamarudin.</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+
+      <!-- LEFT CONTENT -->
+      <section>
+        <h1 class="text-4xl lg:text-5xl font-medium leading-tight tracking-tightish mb-6">
+          Never miss a bill.<br/>
+          Ever again.
+        </h1>
+
+        <p class="text-muted max-w-lg leading-relaxed">
+          A simple app that reminds you before your bills are due.
+          No ads. No clutter. Just peace of mind.
+        </p>
+
+        <div class="mt-10 flex items-center gap-4">
+
+        <!-- ANDROID (ACTIVE) -->
+        <!-- <a href="#"
+            class="inline-flex items-center gap-2 text-sm text-text border border-border px-5 py-3 rounded-md
+                hover:bg-white hover:text-black transition"
+            aria-disabled="true">
+            Get it on Google Play
+            <span class="text-muted">→</span>
+        </a> -->
+
+        <div
+            class="inline-flex items-center gap-2 text-sm text-muted border border-border px-5 py-3 rounded-md
+                opacity-50 cursor-not-allowed select-none"
+            aria-disabled="true"
+        >
+            Get it on Google Play
+            <span class="text-muted">→</span>
+        </div>
+
+        <!-- IOS (DISABLED) -->
+        <div
+            class="inline-flex items-center gap-2 text-sm text-muted border border-border px-5 py-3 rounded-md
+                opacity-50 cursor-not-allowed select-none"
+            aria-disabled="true"
+        >
+            Get it on App Store
+            <span class="text-muted">→</span>
+        </div>
+
+        </div>
+        <br>
+        <!-- PLATFORM NOTE -->
+        <div class="mt-3 text-xs text-muted">
+        Android coming soon · iOS coming soon
+        </div>
+
+      </section>
+
+      <!-- RIGHT MOCK -->
+      <section class="flex justify-start lg:justify-end">
+        <div class="bg-surface rounded-2xl p-4 shadow-[0_40px_80px_rgba(0,0,0,0.6)]" h>
+          <!-- Replace with real screenshot later -->
+          <img height="600" width="400"
+            src="assets/images/mock.png"
+            alt="Bill Reminder App preview"
+            class="rounded-xl block"
+          />
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-xs text-muted">
+      Built by <a href="https://aizatkamarudin.com">Aizatkamarudin.</a>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+<script>
+  (function () {
+    const androidBtn = document.getElementById('androidBtn');
+    const note = document.getElementById('platformNote');
+
+    // Launch date: 1 April (local time)
+    const now = new Date();
+    const launchDate = new Date(now.getFullYear(), 3, 1); // Month is 0-based
+
+    function updateState() {
+      const today = new Date();
+      const diffTime = launchDate - today;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      if (diffDays <= 0) {
+        // ENABLE ANDROID
+        androidBtn.classList.remove(
+          'opacity-50',
+          'cursor-not-allowed',
+          'select-none',
+          'text-muted'
+        );
+        androidBtn.classList.add(
+          'text-text',
+          'hover:bg-white',
+          'hover:text-black',
+          'transition'
+        );
+        androidBtn.setAttribute('aria-disabled', 'false');
+        androidBtn.href = 'https://play.google.com'; // replace later
+
+        note.textContent = 'Android available · iOS coming soon';
+      } else {
+        note.textContent =
+          `Android launches in ${diffDays} day${diffDays > 1 ? 's' : ''} · iOS coming soon`;
+      }
+    }
+
+    updateState();
+    setInterval(updateState, 60 * 60 * 1000); // update hourly
+  })();
+</script>
+
+</html>
